@@ -592,6 +592,33 @@ class AccessTest extends Pods_UnitTestCase {
 		$this->assertFalse( pods_can_use_dynamic_feature_sql_clauses( 'all' ) );
 	}
 
+	/**
+	 * Updating the SQL clauses setting clears the cached dynamic feature result.
+	 */
+	public function test_pods_can_use_dynamic_feature_sql_clauses_reflects_setting_update() {
+		pods_update_setting( 'dynamic_features_allow_sql_clauses', 'simple' );
+
+		$this->assertTrue( pods_can_use_dynamic_feature_sql_clauses( 'simple' ) );
+
+		pods_update_setting( 'dynamic_features_allow_sql_clauses', '0' );
+
+		$this->assertFalse( pods_can_use_dynamic_feature_sql_clauses( 'simple' ) );
+	}
+
+	/**
+	 * Updating an unrelated Pods setting keeps the cached SQL clauses result.
+	 */
+	public function test_pods_can_use_dynamic_feature_sql_clauses_cached_for_unrelated_setting_update() {
+		pods_update_setting( 'dynamic_features_allow_sql_clauses', 'simple' );
+
+		$this->assertTrue( pods_can_use_dynamic_feature_sql_clauses( 'simple' ) );
+		$this->assertSame( 'simple', pods_transient_get( 'pods_dynamic_features_allow_sql_clauses' ) );
+
+		pods_update_setting( 'show_access_restricted_messages', '0' );
+
+		$this->assertSame( 'simple', pods_transient_get( 'pods_dynamic_features_allow_sql_clauses' ) );
+	}
+
 	public function test_pods_can_use_dynamic_feature_sql_clauses_all_includes_simple() {
 		pods_update_setting( 'dynamic_features_allow_sql_clauses', 'all' );
 		pods_transient_clear( 'pods_dynamic_features_allow_sql_clauses' );

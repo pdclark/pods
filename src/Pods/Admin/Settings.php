@@ -159,7 +159,17 @@ class Settings {
 		 */
 		$autoload = apply_filters( 'pods_admin_settings_autoload', 'yes' );
 
+		$previous_settings = get_option( self::OPTION_NAME, [] );
+		$previous_settings = is_array( $previous_settings ) ? $previous_settings : [];
+
 		update_option( self::OPTION_NAME, $settings, $autoload );
+
+		$previous_sql_clauses = $previous_settings['dynamic_features_allow_sql_clauses'] ?? null;
+		$current_sql_clauses  = $settings['dynamic_features_allow_sql_clauses'] ?? null;
+
+		if ( $previous_sql_clauses !== $current_sql_clauses ) {
+			pods_transient_clear( 'pods_dynamic_features_allow_sql_clauses' );
+		}
 	}
 
 	/**
