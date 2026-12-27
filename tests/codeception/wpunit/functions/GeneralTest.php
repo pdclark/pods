@@ -92,6 +92,21 @@ class GeneralTest extends Pods_UnitTestCase {
 		$this->assertSame( $html, do_shortcode( $html ) );
 	}
 
+	/**
+	 * Default static cache group round-trips values through set, get, and clear.
+	 */
+	public function test_pods_static_cache_default_group_round_trip() {
+		pods_static_cache_clear();
+
+		pods_static_cache_set( 'book_author', 'Ursula K. Le Guin' );
+
+		$this->assertSame( 'Ursula K. Le Guin', pods_static_cache_get( 'book_author' ) );
+
+		pods_static_cache_clear();
+
+		$this->assertFalse( pods_static_cache_get( 'book_author' ) );
+	}
+
 	public function test_pods_help_marks_icon_for_tooltip_init() {
 		$html = pods_help( 'Help with <em>emphasis</em> & more', null, null, true );
 

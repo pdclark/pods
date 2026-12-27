@@ -11814,6 +11814,7 @@ class PodsAPI {
 		pods_static_cache_clear( true, __CLASS__ . '/table_info_cache' );
 		pods_static_cache_clear( true, __CLASS__ . '/related_item_cache' );
 		pods_static_cache_clear( true, PodsInit::class . '/existing_content_types' );
+		pods_static_cache_clear( true, PodsView::DEFAULT_CACHE_GROUP );
 		pods_static_cache_clear( true, PodsView::class );
 		pods_static_cache_clear( true, PodsField_Pick::class . '/related_data' );
 		pods_static_cache_clear( true, 'pods_svg_icon/base64' );

@@ -13,6 +13,13 @@ use Pods\Static_Cache;
 class PodsView {
 
 	/**
+	 * Default cache group used for view cache entries.
+	 *
+	 * @since 3.3.9.6
+	 */
+	const DEFAULT_CACHE_GROUP = 'pods_view';
+
+	/**
 	 * List of keys that have been cached grouped by cache mode.
 	 *
 	 * @since 3.0
@@ -494,7 +501,7 @@ class PodsView {
 				$static_cache = pods_container( Static_Cache::class );
 
 				if ( $static_cache ) {
-					$value = $static_cache->get( $key, ( empty( $group ) ? 'pods_view' : $group ) );
+					$value = $static_cache->get( $key, ( empty( $group ) ? self::DEFAULT_CACHE_GROUP : $group ) );
 				} else {
 					$value = false;
 				}
@@ -618,7 +625,7 @@ class PodsView {
 			$static_cache = pods_container( Static_Cache::class );
 
 			if ( $static_cache ) {
-				$group = ( empty( $group ) ? __CLASS__ : $group );
+				$group = ( empty( $group ) ? self::DEFAULT_CACHE_GROUP : $group );
 
 				self::add_cached_key( $cache_mode, $key, $group, $original_key );
 
@@ -775,7 +782,7 @@ class PodsView {
 			$static_cache = pods_container( Static_Cache::class );
 
 			if ( $static_cache ) {
-				$group = ( empty( $group ) ? __CLASS__ : $group );
+				$group = ( empty( $group ) ? self::DEFAULT_CACHE_GROUP : $group );
 
 				if ( true === $key ) {
 					$static_cache->flush( $group );
